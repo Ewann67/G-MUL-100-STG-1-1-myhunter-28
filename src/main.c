@@ -25,32 +25,54 @@
 #include "../include/my.h"
 #include <time.h>
 
-void game_loop(sfRenderWindow *window, struct ennemy_s **ennemies,
-    int nbr_ennemies, sfSprite *bg_sprite)
+void render_background2(sfRenderWindow *window, sfSprite *bg_sprite)
+{
+    sfRenderWindow_setFramerateLimit(window, 60);
+    sfRenderWindow_drawSprite(window, bg_sprite, NULL);
+}
+
+void game_loop(struct ennemy_s **ennemies, struct starting *pack)
 {
     sfEvent event;
 
-    while (sfRenderWindow_isOpen(window)) {
-        render_background(window, bg_sprite);
-        if (event_check(window, &event, ennemies, nbr_ennemies) == 1)
-            sfRenderWindow_close(window);
-        animate_rect(window, NULL, ennemies, nbr_ennemies);
-        move_sprite(window, ennemies, nbr_ennemies);
-        sfRenderWindow_display(window);
+    while (sfRenderWindow_isOpen(pack->windows)) {
+        render_background(pack->windows, pack->bg_sprite);
+        if (event_check(pack->windows, &event,
+                ennemies, pack->nbr_ennemies) == 1)
+            sfRenderWindow_close(pack->windows);
+        move_sprite(pack->windows, ennemies, pack);
+        render_background2(pack->windows, pack->woods);
+        sfRenderWindow_display(pack->windows);
     }
 }
 
-int main(void)
+void struct_create(struct starting *pack)
 {
-    int nbr_ennemies = 2;
     sfRenderWindow *window = create_window(1920, 1080, 32);
-    struct ennemy_s **ennemies;
-    sfSprite *bg_sprite = texture_create(
-        "image/element/1089608-3528158745.png");
 
+    pack->windows = window;
+    pack->bg_sprite = texture_create(
+        "image/element/1089608-3528158745.png");
+    pack->woods = texture_create(
+        "image/element/firts.png");
+}
+
+int main(int argc, char **argv)
+{
+    struct starting pack = {4, 0};
+    struct ennemy_s **ennemies;
+
+    if (argc > 1) {
+        if (my_strcmp(argv[1], "-h") == 1) {
+            my_putstr("Use the mouse button to kills ducks");
+            return 0;
+        } else
+            return 84;
+    }
+    struct_create(&pack);
     srand(time(NULL));
-    ennemies = create_ennemies(ennemies, nbr_ennemies);
-    game_loop(window, ennemies, nbr_ennemies, bg_sprite);
-    destroy_all(window, ennemies);
+    ennemies = create_ennemies(ennemies, pack.nbr_ennemies);
+    game_loop(ennemies, &pack);
+    destroy_all(pack.windows, ennemies);
     return 0;
 }

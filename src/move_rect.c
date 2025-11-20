@@ -26,6 +26,7 @@ void animate_rect(sfRenderWindow *window,
         if (seconds > 0.3) {
             update_animation_frame(ennemies[i]);
         }
-        put_sprite(window, ennemies[i]->sprite, ennemies[i]->frame);
+        if (ennemies[i]->have_started)
+            put_sprite(window, ennemies[i]->sprite, ennemies[i]->frame);
     }
 }

@@ -9,24 +9,34 @@
 #include "../include/my.h"
 #include <stdlib.h>
 
+void init_enemy(struct ennemy_s *enemy, float y, int index)
+{
+    enemy->move = sfClock_create();
+    enemy->animation = sfClock_create();
+    enemy->start_timer = sfClock_create();
+    enemy->have_started = 0;
+    enemy->cmpt_before_hitbox = 0;
+    enemy->sprite = texture_create(
+        "image/element/G-MUL-100_Bootstrap_my_hunter_spritesheet.png");
+    enemy->pos.x = -20.f;
+    enemy->pos.y = y;
+    enemy->direction_x = 3.f;
+    enemy->direction_y = 3.f;
+    enemy->delay_start = index * 1.5;
+    enemy->frame = 0;
+    enemy->is_alive = 1;
+}
+
 struct ennemy_s **create_ennemies(struct ennemy_s **ennemies, int nbr)
 {
-    float y;
+    float y = 0;
 
     ennemies = malloc(sizeof(struct ennemy_s *) * (nbr + 1));
     ennemies[nbr] = NULL;
     for (int i = 0; i < nbr; i++){
         y = (float)(rand() % 900);
         ennemies[i] = malloc(sizeof(struct ennemy_s));
-        ennemies[i]->move = sfClock_create();
-        ennemies[i]->animation = sfClock_create();
-        ennemies[i]->sprite = texture_create(
-            "image/element/G-MUL-100_Bootstrap_my_hunter_spritesheet.png");
-        ennemies[i]->pos.x = 0.f;
-        ennemies[i]->pos.y = y;
-        ennemies[i]->direction = 2.f;
-        ennemies[i]->frame = 0;
-        ennemies[i]->is_alive = 1;
+        init_enemy(ennemies[i], y, i);
     }
     return ennemies;
 }
