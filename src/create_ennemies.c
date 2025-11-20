@@ -18,8 +18,8 @@ void init_enemy(struct ennemy_s *enemy, float y, int index)
     enemy->cmpt_before_hitbox = 0;
     enemy->sprite = texture_create(
         "image/element/G-MUL-100_Bootstrap_my_hunter_spritesheet.png");
-    enemy->pos.x = -20.f;
-    enemy->pos.y = y;
+    enemy->pos.x = y;
+    enemy->pos.y = 850.f;
     enemy->direction_x = 3.f;
     enemy->direction_y = 3.f;
     enemy->delay_start = index * 1.5;
@@ -34,7 +34,7 @@ struct ennemy_s **create_ennemies(struct ennemy_s **ennemies, int nbr)
     ennemies = malloc(sizeof(struct ennemy_s *) * (nbr + 1));
     ennemies[nbr] = NULL;
     for (int i = 0; i < nbr; i++){
-        y = (float)(rand() % 900);
+        y = (float)(rand() % 1920);
         ennemies[i] = malloc(sizeof(struct ennemy_s));
         init_enemy(ennemies[i], y, i);
     }
