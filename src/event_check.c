@@ -8,14 +8,13 @@
 #include "../include/my_hunting.h"
 #include "../include/my.h"
 
-int event_check(sfRenderWindow *window)
+int event_check(sfRenderWindow *window, sfEvent *event,
+    struct ennemy_s **ennemies, int nbr_ennemies)
 {
-    sfEvent event;
-
-    while (sfRenderWindow_pollEvent(window, &event)) {
-        if (event.type == sfEvtClosed)
+    while (sfRenderWindow_pollEvent(window, event)) {
+        if (event->type == sfEvtClosed)
             return 1;
-        get_click_position(window, event);
     }
+    mouse_click(window, ennemies, nbr_ennemies, event);
     return 0;
 }

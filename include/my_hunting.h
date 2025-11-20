@@ -27,17 +27,29 @@ struct ennemy_s {
     sfClock *move;
     sfClock *animation;
     sfSprite *sprite;
+    sfFloatRect rect;
+    sfVector2f scale;
     sfVector2f pos;
+    double direction;
+    int frame;
     int is_alive;
 };
-void get_click_position(sfRenderWindow *window,
-    sfEvent event);
 sfRenderWindow *create_window(int x, int y, int bpp);
-int event_check(sfRenderWindow *window);
+int hitbox_check(sfFloatRect *rect, sfVector2u *win);
+void check_enemy_hit(struct ennemy_s **ennemies, int nbr, sfVector2i *mouse);
+void mouse_click(sfRenderWindow *windows,
+    struct ennemy_s **ennemies, int nbr, sfEvent *event);
+int event_check(sfRenderWindow *window,
+    sfEvent *event, struct ennemy_s **ennemies, int nbr_ennemies);
 sfSprite *texture_create(char *path);
 double my_time_get_seconds(sfClock *clock);
 void put_sprite(sfRenderWindow *window,
     sfSprite *sprite, int x);
 void animate_rect(sfRenderWindow *window, int *x,
     struct ennemy_s **ennemies, int nbr);
+void move_sprite(sfRenderWindow *windows,
+    struct ennemy_s **ennemies, int nbr);
+void destroy_all(sfRenderWindow *window, struct ennemy_s **ennemies);
+struct ennemy_s **create_ennemies(struct ennemy_s **ennemies, int nbr);
+void render_background(sfRenderWindow *window, sfSprite *bg_sprite);
 #endif
