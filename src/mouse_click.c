@@ -9,11 +9,12 @@
 #include "../include/my.h"
 
 void mouse_click(sfRenderWindow *windows,
-    struct ennemy_s **ennemies, int nbr, sfEvent *event)
+    struct ennemy_s **ennemies, struct starting *pack, sfEvent *event)
 {
     sfVector2i mouse = sfMouse_getPositionRenderWindow(windows);
 
     if (event->type == sfEvtMouseButtonPressed) {
-        check_enemy_hit(ennemies, nbr, &mouse);
+        pack->nbr_of_clicks += 1;
+        check_enemy_hit(ennemies, pack->nbr_ennemies, &mouse);
     }
 }

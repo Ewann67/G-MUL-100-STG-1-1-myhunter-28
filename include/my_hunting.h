@@ -41,6 +41,7 @@ struct ennemy_s {
 };
 struct starting {
     int nbr_ennemies;
+    int nbr_of_clicks;
     int sprite_start;
     sfRenderWindow *windows;
     sfSprite *bg_sprite;
@@ -50,9 +51,9 @@ sfRenderWindow *create_window(int x, int y, int bpp);
 int hitbox_check(struct ennemy_s **ennemies, sfVector2u *win, int i);
 void check_enemy_hit(struct ennemy_s **ennemies, int nbr, sfVector2i *mouse);
 void mouse_click(sfRenderWindow *windows,
-    struct ennemy_s **ennemies, int nbr, sfEvent *event);
+    struct ennemy_s **ennemies, struct starting *pack, sfEvent *event);
 int event_check(sfRenderWindow *window,
-    sfEvent *event, struct ennemy_s **ennemies, int nbr_ennemies);
+    sfEvent *event, struct ennemy_s **ennemies, struct starting *pack);
 sfSprite *texture_create(char *path);
 double my_time_get_seconds(sfClock *clock);
 void put_sprite(sfRenderWindow *window,

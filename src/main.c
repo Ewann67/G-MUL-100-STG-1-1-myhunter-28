@@ -31,15 +31,32 @@ void render_background2(sfRenderWindow *window, sfSprite *bg_sprite)
     sfRenderWindow_drawSprite(window, bg_sprite, NULL);
 }
 
+void game_over(struct starting *pack)
+{
+    sfVector2f sprite_pos = {600.f, 300.f};
+    sfSprite *game_over_sprite = texture_create(
+        "image/element/game_over.png");
+
+    render_background(pack->windows, pack->bg_sprite);
+    sfSprite_setPosition(game_over_sprite, sprite_pos);
+    sfRenderWindow_drawSprite(pack->windows, game_over_sprite, NULL);
+    sfRenderWindow_display(pack->windows);
+}
+
 void game_loop(struct ennemy_s **ennemies, struct starting *pack)
 {
     sfEvent event;
 
     while (sfRenderWindow_isOpen(pack->windows)) {
-        render_background(pack->windows, pack->bg_sprite);
         if (event_check(pack->windows, &event,
-                ennemies, pack->nbr_ennemies) == 1)
+                ennemies, pack) == 1)
             sfRenderWindow_close(pack->windows);
+        if (pack->nbr_of_clicks == 5) {
+            game_over(pack);
+            continue;
+        }
+        sfRenderWindow_setFramerateLimit(pack->windows, 60);
+        render_background(pack->windows, pack->bg_sprite);
         move_sprite(pack->windows, ennemies, pack);
         render_background2(pack->windows, pack->woods);
         sfRenderWindow_display(pack->windows);
@@ -51,20 +68,36 @@ void struct_create(struct starting *pack)
     sfRenderWindow *window = create_window(1920, 1080, 32);
 
     pack->windows = window;
+    pack->sprite_start = 0;
+    pack->nbr_of_clicks = 0;
     pack->bg_sprite = texture_create(
         "image/element/1089608-3528158745.png");
     pack->woods = texture_create(
         "image/element/firts.png");
 }
 
+static void display_help(void)
+{
+    my_putstr("In this simple and fast-paced shooter game, ");
+    my_putstr(
+        "your objective is to hit as many moving targets ");
+    my_putstr(
+        "as possible within a limited number of shots.\n");
+    my_putstr("Targets will appear on the screen and move around,");
+    my_putstr(
+        " requiring quick reflexes and accurate aiming to hit them.\n");
+    my_putstr(
+        "You have a limited number of shots before the game ends.\n");
+}
+
 int main(int argc, char **argv)
 {
-    struct starting pack = {4, 0};
+    struct starting pack = {3, 0};
     struct ennemy_s **ennemies;
 
     if (argc > 1) {
         if (my_strcmp(argv[1], "-h") == 1) {
-            my_putstr("Use the mouse button to kills ducks");
+            display_help();
             return 0;
         } else
             return 84;
@@ -74,5 +107,7 @@ int main(int argc, char **argv)
     ennemies = create_ennemies(ennemies, pack.nbr_ennemies);
     game_loop(ennemies, &pack);
     destroy_all(pack.windows, ennemies);
+    sfSprite_destroy(pack.bg_sprite);
+    sfSprite_destroy(pack.woods);
     return 0;
 }

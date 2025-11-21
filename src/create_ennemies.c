@@ -21,7 +21,7 @@ void init_enemy(struct ennemy_s *enemy, float y, int index)
     enemy->pos.x = y;
     enemy->pos.y = 850.f;
     enemy->direction_x = 3.f;
-    enemy->direction_y = 3.f;
+    enemy->direction_y = -3.f;
     enemy->delay_start = index * 1.5;
     enemy->frame = 0;
     enemy->is_alive = 1;

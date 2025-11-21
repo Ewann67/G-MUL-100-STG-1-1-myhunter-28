@@ -15,6 +15,7 @@ void destroy_all(sfRenderWindow *window, struct ennemy_s **ennemies)
         sfSprite_destroy(ennemies[i]->sprite);
         sfClock_destroy(ennemies[i]->move);
         sfClock_destroy(ennemies[i]->animation);
+        sfClock_destroy(ennemies[i]->start_timer);
         free(ennemies[i]);
     }
     free(ennemies);
