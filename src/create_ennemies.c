@@ -34,7 +34,7 @@ struct ennemy_s **create_ennemies(struct ennemy_s **ennemies, int nbr)
     ennemies = malloc(sizeof(struct ennemy_s *) * (nbr + 1));
     ennemies[nbr] = NULL;
     for (int i = 0; i < nbr; i++){
-        y = (float)(rand() % 1920);
+        y = (float)(rand() % 1850);
         ennemies[i] = malloc(sizeof(struct ennemy_s));
         init_enemy(ennemies[i], y, i);
     }

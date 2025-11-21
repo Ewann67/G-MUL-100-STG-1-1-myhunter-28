@@ -31,9 +31,22 @@ void render_background2(sfRenderWindow *window, sfSprite *bg_sprite)
     sfRenderWindow_drawSprite(window, bg_sprite, NULL);
 }
 
-void game_over(struct starting *pack)
+int alive_check(struct ennemy_s **ennemies, int nbr)
 {
-    sfVector2f sprite_pos = {600.f, 300.f};
+    int alive_count = 0;
+
+    for (int i = 0; i < nbr; i++) {
+        if (ennemies[i]->is_alive)
+            alive_count++;
+    }
+    if (alive_count > 0)
+        return 0;
+    return 1;
+}
+
+static void game_over(struct starting *pack)
+{
+    sfVector2f sprite_pos = {400.f, 50.f};
     sfSprite *game_over_sprite = texture_create(
         "image/element/game_over.png");
 
@@ -43,19 +56,41 @@ void game_over(struct starting *pack)
     sfRenderWindow_display(pack->windows);
 }
 
+static void levelpassed(struct starting *pack)
+{
+    sfVector2f sprite_pos = {250.f, 200.f};
+    sfSprite *level_passed_sprite = texture_create(
+        "image/element/levelpassed.png");
+
+    render_background(pack->windows, pack->bg_sprite);
+    sfSprite_setPosition(level_passed_sprite, sprite_pos);
+    sfRenderWindow_drawSprite(pack->windows, level_passed_sprite, NULL);
+    sfRenderWindow_display(pack->windows);
+}
+
+static void ends(struct ennemy_s **ennemies, struct starting *pack)
+{
+    if (alive_check(ennemies, pack->nbr_ennemies) == 0) {
+        game_over(pack);
+    }
+    if (alive_check(ennemies, pack->nbr_ennemies) == 1) {
+        levelpassed(pack);
+    }
+}
+
 void game_loop(struct ennemy_s **ennemies, struct starting *pack)
 {
     sfEvent event;
 
     while (sfRenderWindow_isOpen(pack->windows)) {
+        sfRenderWindow_setFramerateLimit(pack->windows, 60);
         if (event_check(pack->windows, &event,
                 ennemies, pack) == 1)
             sfRenderWindow_close(pack->windows);
-        if (pack->nbr_of_clicks == 5) {
-            game_over(pack);
+        if (pack->nbr_of_clicks == pack->nbr_ennemies) {
+            ends(ennemies, pack);
             continue;
         }
-        sfRenderWindow_setFramerateLimit(pack->windows, 60);
         render_background(pack->windows, pack->bg_sprite);
         move_sprite(pack->windows, ennemies, pack);
         render_background2(pack->windows, pack->woods);
@@ -92,7 +127,7 @@ static void display_help(void)
 
 int main(int argc, char **argv)
 {
-    struct starting pack = {3, 0};
+    struct starting pack = {5, 0};
     struct ennemy_s **ennemies;
 
     if (argc > 1) {
